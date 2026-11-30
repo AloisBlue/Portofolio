@@ -39,5 +39,7 @@ export interface Project {
 
 export interface SkillGroup {
   category: string;
+  /** Highlighted group (mustard chips), e.g. AI-assisted development */
+  featured?: boolean;
   skills: { name: string; level?: "advanced" | "intermediate" }[];
 }

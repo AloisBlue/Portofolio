@@ -61,7 +61,7 @@ export const SECTIONS: readonly SectionMeta[] = [
       type: "card",
       icon: Briefcase,
       stat: "6+ years",
-      caption: "Front-end engineering at Touch Inspiration, leading the team since 2022",
+      caption: "Software engineer at Touch Inspiration since 2022, front-end developer before that",
     },
   },
   {
@@ -85,7 +85,8 @@ export const SECTIONS: readonly SectionMeta[] = [
       type: "card",
       icon: Cpu,
       stat: "React · TypeScript",
-      caption: "Advanced in JavaScript, React, TypeScript, PostgreSQL and Linux",
+      caption:
+        "Advanced in JavaScript, React, TypeScript, PostgreSQL and Linux, with AI-assisted development in Claude",
     },
   },
   {

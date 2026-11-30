@@ -11,6 +11,17 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
+    category: "AI-assisted development",
+    featured: true,
+    skills: [
+      { name: "Claude" },
+      { name: "Agentic coding" },
+      { name: "Writing specs and prompts" },
+      { name: "Reviewing AI-generated code" },
+      { name: "Testing AI output" },
+    ],
+  },
+  {
     category: "Backend & data",
     skills: [
       { name: "PostgreSQL", level: "advanced" },

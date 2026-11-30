@@ -22,7 +22,7 @@ export function Skills() {
                     key={skill.name}
                     className={[
                       "rounded-md border px-3 py-1.5 font-mono text-sm",
-                      skill.level === "advanced"
+                      skill.level === "advanced" || group.featured
                         ? "border-mustard/50 bg-mustard/5 text-ink"
                         : "border-glow/25 bg-board-900/70 text-ink/90",
                     ].join(" ")}
