@@ -64,30 +64,30 @@ export function BootIntro({ onDone }: BootIntroProps) {
 
     const run = async () => {
       sound.unlock();
-      await sleep(900); // a moment to take in the board and nav on their own
+      await sleep(250); // a brief glimpse of the board and nav on their own
       if (finished) return;
       setShown(true); // the box pops in from nothing
-      await sleep(450);
+      await sleep(200);
       for (const ch of WORD) {
-        await sleep(70 + Math.random() * 90);
+        await sleep(20 + Math.random() * 15);
         if (finished) return;
         setTyped((t) => t + ch);
         sound.click();
       }
-      await sleep(300);
+      await sleep(60);
       for (let step = 0; step <= BAR_STEPS; step++) {
         if (finished) return;
         setProgress(step * 10);
         if (step > 0) sound.click();
-        await sleep(100 + Math.random() * 120);
+        await sleep(28 + Math.random() * 14);
       }
       if (finished) return;
       setReady(true);
       sound.beep();
-      await sleep(550);
+      await sleep(160);
       if (finished) return;
       setLeaving(true);
-      await sleep(350);
+      await sleep(180);
       finish();
     };
     void run();
@@ -117,7 +117,7 @@ export function BootIntro({ onDone }: BootIntroProps) {
           aria-hidden="true"
           className={[
             "boot-pop w-60 overflow-hidden rounded-md border border-glow/50 bg-board-950/90 font-mono text-xs",
-            "shadow-[0_0_24px_rgb(0_229_255/0.25)] transition-[opacity,scale] duration-300",
+            "shadow-[0_0_24px_rgb(111_183_217/0.25)] transition-[opacity,scale] duration-150",
             leaving ? "scale-90 opacity-0" : "scale-100 opacity-100",
           ].join(" ")}
         >

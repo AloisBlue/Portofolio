@@ -40,7 +40,7 @@ export default function App() {
       <div
         inert={showIntro}
         className={[
-          "transition-opacity duration-700 ease-out",
+          "transition-opacity duration-400 ease-out",
           showIntro ? "opacity-0" : "opacity-100",
         ].join(" ")}
       >

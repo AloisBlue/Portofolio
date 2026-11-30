@@ -2,13 +2,14 @@
 
 /* Design tokens from the PRD palette */
 @theme {
-  --color-board-950: #040827;
-  --color-board-900: #0a1240;
-  --color-trace: #1d2f73;
-  --color-glow: #00e5ff;
-  --color-signal: #39ff88;
-  --color-amber: #ffb020;
-  --color-ink: #d8e6ec;
+  /* "Executive slate": calm navy base, steel-blue lines, one cool accent, a muted gold detail */
+  --color-board-950: #0b1220; /* page base, deep slate navy */
+  --color-board-900: #111a2e; /* cards and surfaces */
+  --color-trace: #24324d; /* borders and dividers */
+  --color-glow: #6fb7d9; /* primary accent: steel cyan */
+  --color-signal: #c8a96a; /* secondary accent: muted gold */
+  --color-amber: #d9a441;
+  --color-ink: #e6edf5; /* body text, soft off-white */
 
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -32,17 +33,17 @@
 
 /* Glowing circuit-style frame used around each section image */
 .circuit-frame {
-  border: 1px solid rgb(0 229 255 / 0.45);
+  border: 1px solid rgb(111 183 217 / 0.45);
   box-shadow:
-    0 0 0 1px rgb(0 229 255 / 0.08),
-    0 0 24px rgb(0 229 255 / 0.18),
-    inset 0 0 24px rgb(0 229 255 / 0.06);
+    0 0 0 1px rgb(111 183 217 / 0.08),
+    0 0 24px rgb(111 183 217 / 0.18),
+    inset 0 0 24px rgb(111 183 217 / 0.06);
 }
 
 /* Loader box: grows from a point, overshoots slightly, then settles */
 .boot-pop {
   transform-origin: top center;
-  animation: boot-pop 450ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  animation: boot-pop 260ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
 }
 
 @keyframes boot-pop {
