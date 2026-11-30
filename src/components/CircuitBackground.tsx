@@ -9,7 +9,8 @@ import { useEffect, useRef } from "react";
  * 3. Pulses spawn at random moments in varied patterns: a single pulse, two side by side on
  *    neighbouring lanes, one slightly ahead of the other, one following another on the same line,
  *    or a new one entering while another drains out at the far end.
- * 4. Pulses are a lighter shade of the trace colour with a soft glow and a fading tail.
+ * 4. Each pulse is randomly one of two kinds: chalk white (a lighter shade of the traces) or
+ *    mustard (the site's accent), which travels faster. Both have a soft glow and fading tail.
  *
  * Respects prefers-reduced-motion (static board, no pulses), pauses when the tab is hidden,
  * and regenerates on resize (debounced).
@@ -31,9 +32,13 @@ interface Trace {
   bright: boolean;
   end: EndKind;
   flash: number; // 0..1 glow at the end point after a pulse arrives
+  flashKind: PulseKind; // colour of that glow
 }
 
+type PulseKind = "chalk" | "mustard";
+
 interface Pulse {
+  kind: PulseKind;
   trace: number;
   s: number; // head position (arc length, px)
   speed: number; // px per second
@@ -44,13 +49,24 @@ interface Pulse {
 
 const SEED = 20261130;
 
+type RGB = readonly [number, number, number];
+
 const COLORS = {
   trace: "rgba(196, 200, 208, 0.15)",
   traceBright: "rgba(222, 224, 228, 0.38)",
   pad: "rgba(232, 231, 226, 0.7)",
   via: "rgba(186, 190, 198, 0.55)",
-  pulseGlow: [226, 226, 222] as const,
-  pulseCore: [250, 249, 245] as const,
+  pulse: {
+    chalk: { glow: [226, 226, 222], core: [250, 249, 245] },
+    mustard: { glow: [232, 178, 58], core: [250, 212, 120] },
+  } as Record<PulseKind, { glow: RGB; core: RGB }>,
+};
+
+/** Share of pulses that are mustard, and how fast each kind travels (px per second). */
+const MUSTARD_SHARE = 0.32;
+const SPEED: Record<PulseKind, [number, number]> = {
+  chalk: [80, 200],
+  mustard: [210, 340],
 };
 
 /* ---------- random + geometry helpers ---------- */
@@ -193,7 +209,17 @@ function generateBoard(W: number, H: number): Trace[] {
     if (clean.length < 2) return;
     const { cum, len } = withLengths(clean);
     if (len < 30) return;
-    traces.push({ pts: clean, cum, len, bus, lane: laneIndex, bright, end, flash: 0 });
+    traces.push({
+      pts: clean,
+      cum,
+      len,
+      bus,
+      lane: laneIndex,
+      bright,
+      end,
+      flash: 0,
+      flashKind: "chalk",
+    });
   };
 
   // 1. Connector bus: lines from the left edge converging on a column of pads.
@@ -303,8 +329,7 @@ function paintBoard(ctx: CanvasRenderingContext2D, W: number, H: number, traces:
   }
 }
 
-const rgba = (c: readonly [number, number, number], a: number) =>
-  `rgba(${c[0]}, ${c[1]}, ${c[2]}, ${a})`;
+const rgba = (c: RGB, a: number) => `rgba(${c[0]}, ${c[1]}, ${c[2]}, ${a})`;
 
 function drawPulse(ctx: CanvasRenderingContext2D, t: Trace, p: Pulse) {
   const head = Math.min(p.s, t.len);
@@ -332,17 +357,20 @@ function drawPulse(ctx: CanvasRenderingContext2D, t: Trace, p: Pulse) {
     ctx.lineWidth = width;
     ctx.stroke();
   };
-  stroke(COLORS.pulseGlow, 0.2, 5);
-  stroke(COLORS.pulseCore, 0.7, 1.5);
+  const { glow, core } = COLORS.pulse[p.kind];
+  // Mustard is a deeper colour than chalk, so it gets a touch more strength to read equally well.
+  const boost = p.kind === "mustard" ? 1.25 : 1;
+  stroke(glow, 0.2 * boost, 5);
+  stroke(core, Math.min(1, 0.7 * boost), 1.5);
 
   if (p.s <= t.len) {
     ctx.beginPath();
     ctx.arc(h.x, h.y, 4.5, 0, Math.PI * 2);
-    ctx.fillStyle = rgba(COLORS.pulseGlow, 0.16);
+    ctx.fillStyle = rgba(glow, 0.16 * boost);
     ctx.fill();
     ctx.beginPath();
     ctx.arc(h.x, h.y, 1.6, 0, Math.PI * 2);
-    ctx.fillStyle = rgba(COLORS.pulseCore, 0.8);
+    ctx.fillStyle = rgba(core, Math.min(1, 0.8 * boost));
     ctx.fill();
   }
 }
@@ -397,15 +425,22 @@ export function CircuitBackground() {
 
     const longTraces = () => traces.map((t, i) => (t.len > 140 ? i : -1)).filter((i) => i >= 0);
 
-    const newPulse = (trace: number, extra: Partial<Pulse> = {}): Pulse => ({
-      trace,
-      s: 0,
-      speed: between(rand, 80, 200),
-      tail: between(rand, 45, 95),
-      delay: 0,
-      flashed: false,
-      ...extra,
-    });
+    const randomKind = (): PulseKind => (rand() < MUSTARD_SHARE ? "mustard" : "chalk");
+
+    const newPulse = (trace: number, extra: Partial<Pulse> = {}): Pulse => {
+      const kind = extra.kind ?? randomKind();
+      const [min, max] = SPEED[kind];
+      return {
+        kind,
+        trace,
+        s: 0,
+        speed: between(rand, min, max),
+        tail: between(rand, 45, 95) * (kind === "mustard" ? 1.2 : 1), // faster = longer streak
+        delay: 0,
+        flashed: false,
+        ...extra,
+      };
+    };
 
     /** Spawns one random pattern of pulses. */
     const spawn = () => {
@@ -425,15 +460,23 @@ export function CircuitBackground() {
         const i = Math.floor(rand() * (lanes.length - 1));
         const first = newPulse(lanes[i]!);
         const ahead = rand() < 0.5 ? between(rand, 25, 80) : between(rand, 0, 6);
+        // The partner is randomly the same kind (they travel together) or the other kind
+        // (the mustard one pulls ahead).
+        const kind = randomKind();
         pulses.push(
           first,
-          newPulse(lanes[i + 1]!, { speed: first.speed, tail: first.tail, s: ahead }),
+          kind === first.kind
+            ? newPulse(lanes[i + 1]!, { kind, speed: first.speed, tail: first.tail, s: ahead })
+            : newPulse(lanes[i + 1]!, { kind, s: ahead }),
         );
       } else if (r < 0.88) {
         // One following another along the same line.
         const trace = pick();
         const lead = newPulse(trace);
-        pulses.push(lead, newPulse(trace, { speed: lead.speed, delay: between(rand, 0.15, 0.55) }));
+        pulses.push(
+          lead,
+          newPulse(trace, { kind: lead.kind, speed: lead.speed, delay: between(rand, 0.15, 0.55) }),
+        );
       } else {
         // Handoff: a new pulse enters while another is draining out at the end of its line.
         const draining = pulses.find((p) => p.s > traces[p.trace]!.len * 0.7);
@@ -477,6 +520,7 @@ export function CircuitBackground() {
         if (!p.flashed && p.s >= t.len) {
           p.flashed = true;
           t.flash = 1;
+          t.flashKind = p.kind;
         }
         drawPulse(ctx, t, p);
         return p.s - p.tail < t.len;
@@ -488,7 +532,7 @@ export function CircuitBackground() {
           const e = t.pts.at(-1)!;
           ctx.beginPath();
           ctx.arc(e.x, e.y, 4 + 8 * t.flash, 0, Math.PI * 2);
-          ctx.fillStyle = rgba(COLORS.pulseGlow, 0.35 * t.flash);
+          ctx.fillStyle = rgba(COLORS.pulse[t.flashKind].glow, 0.35 * t.flash);
           ctx.fill();
         }
         t.flash = Math.max(0, t.flash - dt * 2.5);
