@@ -27,7 +27,7 @@ export function SectionImage({ visual }: SectionImageProps) {
           height={1200}
           decoding="async"
           fetchPriority="high"
-          className="portrait relative size-full object-contain object-bottom"
+          className={`${visual.style === "code" ? "portrait-code" : "portrait"} relative size-full object-contain object-bottom`}
         />
       </figure>
     );

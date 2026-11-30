@@ -15,7 +15,7 @@ export const DEFAULT_SECTION: SectionId = "home";
 
 /** What fills the left 40% of the panel: the portrait, or a themed info card. */
 export type SectionVisual =
-  | { type: "photo"; src: string; alt: string }
+  | { type: "photo"; src: string; alt: string; style?: "photo" | "code" }
   | { type: "card"; icon: LucideIcon; stat: string; caption: string };
 
 export interface SectionMeta {
@@ -39,7 +39,18 @@ const portrait: SectionVisual = {
 
 export const SECTIONS: readonly SectionMeta[] = [
   { id: "home", label: "Home", command: "whoami", icon: House, visual: portrait },
-  { id: "about", label: "About", command: "cat about.md", icon: User, visual: portrait },
+  {
+    id: "about",
+    label: "About",
+    command: "cat about.md",
+    icon: User,
+    visual: {
+      type: "photo",
+      style: "code",
+      src: "/images/alois-code-portrait.webp",
+      alt: "Portrait of Alois Wangechi drawn in code characters",
+    },
+  },
   {
     id: "experience",
     label: "Experience",

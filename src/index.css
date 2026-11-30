@@ -65,6 +65,18 @@
   filter: drop-shadow(0 0 1px rgb(232 178 58 / 0.55)) drop-shadow(0 0 16px rgb(232 178 58 / 0.16));
 }
 
+/* Code-character portrait (About): same fade, no rim light (the glyphs carry their own glow) */
+.portrait-code {
+  -webkit-mask-image:
+    linear-gradient(to bottom, #000 62%, transparent 98%),
+    linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, #000 62%, transparent 98%),
+    linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  mask-composite: intersect;
+}
+
 /* Optional black-and-white portrait: add the class "portrait-mono" next to "portrait" */
 .portrait-mono {
   filter: grayscale(1) contrast(1.05) drop-shadow(0 0 1px rgb(232 178 58 / 0.55))

@@ -68,9 +68,9 @@ export function TopNav({ active, navigate }: TopNavProps) {
           role="tablist"
           aria-label="Portfolio sections"
           onKeyDown={handleKeyDown}
-          className="grid flex-1 grid-cols-6 gap-0.5 sm:gap-1 md:gap-2"
+          className="grid flex-1 grid-cols-6 gap-0.5 sm:flex sm:items-center sm:gap-1 md:gap-2 lg:gap-4"
         >
-          {SECTIONS.map((section) => {
+          {SECTIONS.map((section, index) => {
             const selected = section.id === active;
             const Icon = section.icon;
             return (
@@ -87,7 +87,9 @@ export function TopNav({ active, navigate }: TopNavProps) {
                 tabIndex={selected ? 0 : -1}
                 onClick={() => navigate(section.id)}
                 className={[
-                  "relative flex min-h-11 flex-col items-center justify-center gap-1 rounded-md px-1 py-1.5 sm:px-2",
+                  "relative flex min-h-11 flex-col items-center justify-center gap-1 rounded-md px-1 py-1.5 sm:px-2 lg:px-3",
+                  // Home stands on its own on the left; the other tabs group on the right.
+                  index === 1 ? "sm:ml-auto" : "",
                   "font-mono text-[10.5px] tracking-wide transition-colors sm:flex-row sm:gap-2 sm:text-sm",
                   // Active tab: no box, just a brighter glowing colour on the default background.
                   selected
