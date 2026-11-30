@@ -27,7 +27,7 @@ export function About() {
       <a
         href={profile.cvUrl}
         download
-        className="mt-8 inline-flex min-h-11 items-center gap-2 rounded-md bg-mustard px-5 font-mono text-sm font-semibold text-mustard-ink shadow-[0_8px_24px_-8px_rgb(232_178_58/0.55)] transition hover:-translate-y-px hover:brightness-110"
+        className="mt-8 inline-flex min-h-11 items-center gap-2 rounded-md border border-mustard bg-mustard/10 px-5 font-mono text-sm font-semibold text-mustard-bright shadow-[0_0_18px_-6px_rgb(232_178_58/0.45)] transition hover:-translate-y-px hover:bg-mustard/20"
       >
         <Download aria-hidden="true" className="size-4" /> Download CV
       </a>

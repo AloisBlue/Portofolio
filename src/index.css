@@ -10,7 +10,7 @@
   --color-signal: #9aa0a8; /* secondary accent: mid grey */
   --color-amber: #b8b2a7;
   --color-mustard: #e8b23a; /* warm accent: the "yellow cushion" in a black-and-grey room */
-  --color-mustard-ink: #17130a; /* dark text on mustard */
+  --color-mustard-bright: #f7cf6a; /* lighter, brighter mustard for text on tinted fills */
   --color-ink: #e4e2dc; /* body text, soft chalk */
 
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
