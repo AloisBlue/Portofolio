@@ -17,9 +17,26 @@ export default function App() {
     <LazyMotion features={domAnimation} strict>
       <CircuitBackground />
 
-      {showIntro && <BootIntro onDone={endIntro} />}
+      {/* The skip link focuses <main> directly, so it never changes the section hash. */}
+      <a
+        href="#main"
+        onClick={(event) => {
+          event.preventDefault();
+          document.getElementById("main")?.focus();
+        }}
+        className="sr-only z-50 rounded-md bg-glow px-4 py-2 font-mono text-board-950 focus:not-sr-only focus:fixed focus:left-3 focus:top-3"
+      >
+        Skip to content
+      </a>
 
-      {/* Hidden (and unreachable by keyboard) while the intro plays, then fades in. */}
+      <h1 className="sr-only">
+        {profile.firstName}, {profile.role}
+      </h1>
+
+      {/* The nav is there from the start, together with the background. */}
+      <TopNav active={active} navigate={navigate} />
+
+      {/* Only the content panel waits for the intro: hidden and unreachable, then fades in. */}
       <div
         inert={showIntro}
         className={[
@@ -27,25 +44,10 @@ export default function App() {
           showIntro ? "opacity-0" : "opacity-100",
         ].join(" ")}
       >
-        {/* The skip link focuses <main> directly, so it never changes the section hash. */}
-        <a
-          href="#main"
-          onClick={(event) => {
-            event.preventDefault();
-            document.getElementById("main")?.focus();
-          }}
-          className="sr-only z-50 rounded-md bg-glow px-4 py-2 font-mono text-board-950 focus:not-sr-only focus:fixed focus:left-3 focus:top-3"
-        >
-          Skip to content
-        </a>
-
-        <h1 className="sr-only">
-          {profile.firstName}, {profile.role}
-        </h1>
-
-        <TopNav active={active} navigate={navigate} />
         <ContentPanel active={active} navigate={navigate} takeFocusRequest={takeFocusRequest} />
       </div>
+
+      {showIntro && <BootIntro onDone={endIntro} />}
     </LazyMotion>
   );
 }

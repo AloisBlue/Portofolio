@@ -88,10 +88,11 @@ export function TopNav({ active, navigate }: TopNavProps) {
                 onClick={() => navigate(section.id)}
                 className={[
                   "relative flex min-h-11 flex-col items-center justify-center gap-1 rounded-md px-2 py-1.5",
-                  "border font-mono text-[11px] tracking-wide transition sm:flex-row sm:gap-2 sm:text-sm",
+                  "font-mono text-[11px] tracking-wide transition-colors sm:flex-row sm:gap-2 sm:text-sm",
+                  // Active tab: no box, just a brighter glowing colour on the default background.
                   selected
-                    ? "border-glow/70 bg-glow/10 text-glow shadow-[0_0_16px_rgb(0_229_255/0.35)]"
-                    : "border-transparent text-ink/70 hover:border-trace hover:text-ink",
+                    ? "font-semibold text-glow [text-shadow:0_0_12px_rgb(0_229_255/0.55)]"
+                    : "text-ink/60 hover:text-ink",
                 ].join(" ")}
               >
                 <Icon aria-hidden="true" className="relative size-4 sm:hidden" />

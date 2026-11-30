@@ -29,14 +29,16 @@ interface BootIntroProps {
 }
 
 /**
- * Hacker-movie style loader. The animated board is visible behind it for a moment, then a small
- * terminal box types "loading" with key clicks, fills a progress bar, beeps "ready" and fades.
+ * Hacker-movie style loader. The board and nav show on their own for a moment, then a small
+ * terminal box pops in from nothing, types "loading" with key clicks, fills a progress bar,
+ * beeps "ready" and shrinks away.
  * Any key, click or tap skips it.
  */
 export function BootIntro({ onDone }: BootIntroProps) {
   const [typed, setTyped] = useState("");
   const [progress, setProgress] = useState<number | null>(null);
   const [ready, setReady] = useState(false);
+  const [shown, setShown] = useState(false);
   const [leaving, setLeaving] = useState(false);
   const onDoneRef = useRef(onDone);
 
@@ -62,7 +64,10 @@ export function BootIntro({ onDone }: BootIntroProps) {
 
     const run = async () => {
       sound.unlock();
-      await sleep(900); // a moment to take in the board on its own
+      await sleep(900); // a moment to take in the board and nav on their own
+      if (finished) return;
+      setShown(true); // the box pops in from nothing
+      await sleep(450);
       for (const ch of WORD) {
         await sleep(70 + Math.random() * 90);
         if (finished) return;
@@ -102,50 +107,52 @@ export function BootIntro({ onDone }: BootIntroProps) {
   const filled = (progress ?? 0) / 10;
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 top-6 z-50 flex flex-col items-center px-4">
+    <div className="pointer-events-none fixed inset-x-0 top-24 z-50 flex flex-col items-center px-4">
       <div role="status" className="sr-only">
         {ready ? "Portfolio ready" : "Loading portfolio"}
       </div>
 
-      <div
-        aria-hidden="true"
-        className={[
-          "w-60 overflow-hidden rounded-md border border-glow/50 bg-board-950/90 font-mono text-xs",
-          "shadow-[0_0_24px_rgb(0_229_255/0.25)] transition-opacity duration-300",
-          leaving ? "opacity-0" : "opacity-100",
-        ].join(" ")}
-      >
-        <div className="flex items-center gap-1.5 border-b border-glow/20 px-3 py-1.5 text-[10px] text-ink/50">
-          <span className="size-1.5 rounded-full bg-signal" />
-          <span className="size-1.5 rounded-full bg-amber" />
-          <span className="ml-1">alois@portfolio:~</span>
-        </div>
-        <div className="space-y-1 px-3 py-2.5 text-glow">
-          <p>
-            <span className="text-signal">&gt; </span>
-            <span className={progress === null ? "cursor" : undefined}>{typed}</span>
-          </p>
-          {progress !== null && (
-            <p className="text-ink/80">
-              [<span className="text-glow">{"■".repeat(filled)}</span>
-              <span className="text-ink/30">{"□".repeat(BAR_STEPS - filled)}</span>]{" "}
-              <span className="inline-block w-9 text-right">{progress}%</span>
-            </p>
-          )}
-          {ready && (
+      {shown && (
+        <div
+          aria-hidden="true"
+          className={[
+            "boot-pop w-60 overflow-hidden rounded-md border border-glow/50 bg-board-950/90 font-mono text-xs",
+            "shadow-[0_0_24px_rgb(0_229_255/0.25)] transition-[opacity,scale] duration-300",
+            leaving ? "scale-90 opacity-0" : "scale-100 opacity-100",
+          ].join(" ")}
+        >
+          <div className="flex items-center gap-1.5 border-b border-glow/20 px-3 py-1.5 text-[10px] text-ink/50">
+            <span className="size-1.5 rounded-full bg-signal" />
+            <span className="size-1.5 rounded-full bg-amber" />
+            <span className="ml-1">alois@portfolio:~</span>
+          </div>
+          <div className="space-y-1 px-3 py-2.5 text-glow">
             <p>
               <span className="text-signal">&gt; </span>
-              <span className="cursor">ready</span>
+              <span className={progress === null ? "cursor" : undefined}>{typed}</span>
             </p>
-          )}
+            {progress !== null && (
+              <p className="text-ink/80">
+                [<span className="text-glow">{"■".repeat(filled)}</span>
+                <span className="text-ink/30">{"□".repeat(BAR_STEPS - filled)}</span>]{" "}
+                <span className="inline-block w-9 text-right">{progress}%</span>
+              </p>
+            )}
+            {ready && (
+              <p>
+                <span className="text-signal">&gt; </span>
+                <span className="cursor">ready</span>
+              </p>
+            )}
+          </div>
         </div>
-      </div>
+      )}
 
       <p
         aria-hidden="true"
         className={[
           "mt-2 font-mono text-[10px] text-ink/40 transition-opacity duration-300",
-          leaving ? "opacity-0" : "opacity-100",
+          shown && !leaving ? "opacity-100" : "opacity-0",
         ].join(" ")}
       >
         press any key to skip
