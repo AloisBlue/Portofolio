@@ -38,7 +38,7 @@ export function ContentPanel({ active, navigate, takeFocusRequest }: ContentPane
       tabIndex={-1}
       className="mx-auto max-w-7xl px-3 py-4 outline-none sm:px-6 md:py-10 lg:px-8"
     >
-      <div className="rounded-2xl border border-trace/80 bg-board-950/65 p-4 shadow-[0_0_40px_rgb(111_183_217/0.06)] backdrop-blur-sm sm:p-6 lg:p-8">
+      <div className="float-panel rounded-2xl bg-board-900/75 p-4 backdrop-blur-md sm:p-6 lg:p-8">
         <AnimatePresence mode="wait" initial={false} onExitComplete={focusHeadingIfRequested}>
           <m.div
             key={active}

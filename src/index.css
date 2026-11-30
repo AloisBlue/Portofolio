@@ -2,14 +2,14 @@
 
 /* Design tokens from the PRD palette */
 @theme {
-  /* "Executive slate": calm navy base, steel-blue lines, one cool accent, a muted gold detail */
-  --color-board-950: #0b1220; /* page base, deep slate navy */
-  --color-board-900: #111a2e; /* cards and surfaces */
-  --color-trace: #24324d; /* borders and dividers */
-  --color-glow: #6fb7d9; /* primary accent: steel cyan */
-  --color-signal: #c8a96a; /* secondary accent: muted gold */
-  --color-amber: #d9a441;
-  --color-ink: #e6edf5; /* body text, soft off-white */
+  /* "Graphite & chalk": near-black base, greys for structure, chalk white for text and light */
+  --color-board-950: #0e1116; /* page base, graphite black */
+  --color-board-900: #171a21; /* raised surfaces */
+  --color-trace: #2a2e36; /* borders and dividers */
+  --color-glow: #eceae4; /* primary accent: chalk white */
+  --color-signal: #9aa0a8; /* secondary accent: mid grey */
+  --color-amber: #b8b2a7;
+  --color-ink: #e4e2dc; /* body text, soft chalk */
 
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -33,11 +33,19 @@
 
 /* Glowing circuit-style frame used around each section image */
 .circuit-frame {
-  border: 1px solid rgb(111 183 217 / 0.45);
+  border: 1px solid rgb(236 234 228 / 0.14);
   box-shadow:
-    0 0 0 1px rgb(111 183 217 / 0.08),
-    0 0 24px rgb(111 183 217 / 0.18),
-    inset 0 0 24px rgb(111 183 217 / 0.06);
+    0 18px 40px -18px rgb(0 0 0 / 0.8),
+    inset 0 1px 0 rgb(255 255 255 / 0.05);
+}
+
+/* Content panel: no hard border; layered shadows lift it off the board so it appears to float */
+.float-panel {
+  box-shadow:
+    0 50px 120px -40px rgb(0 0 0 / 0.95),
+    0 18px 40px -16px rgb(0 0 0 / 0.75),
+    0 0 0 1px rgb(255 255 255 / 0.05),
+    inset 0 1px 0 rgb(255 255 255 / 0.07);
 }
 
 /* Loader box: grows from a point, overshoots slightly, then settles */

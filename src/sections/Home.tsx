@@ -14,7 +14,7 @@ export function Home({ navigate }: SectionProps) {
         <button
           type="button"
           onClick={() => navigate("projects", { focusContent: true })}
-          className="inline-flex min-h-11 items-center gap-2 rounded-md border border-glow bg-glow/15 px-5 font-mono text-sm text-glow shadow-[0_0_16px_rgb(111_183_217/0.25)] transition hover:bg-glow/25"
+          className="inline-flex min-h-11 items-center gap-2 rounded-md border border-glow bg-glow/15 px-5 font-mono text-sm text-glow shadow-[0_0_16px_rgb(236_234_228/0.25)] transition hover:bg-glow/25"
         >
           View projects <ArrowRight aria-hidden="true" className="size-4" />
         </button>

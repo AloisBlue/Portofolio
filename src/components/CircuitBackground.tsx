@@ -45,12 +45,12 @@ interface Pulse {
 const SEED = 20261130;
 
 const COLORS = {
-  trace: "rgba(122, 158, 204, 0.26)",
-  traceBright: "rgba(150, 186, 228, 0.62)",
-  pad: "rgba(172, 204, 238, 0.85)",
-  via: "rgba(132, 166, 212, 0.75)",
-  pulseGlow: [140, 190, 236] as const,
-  pulseCore: [214, 232, 250] as const,
+  trace: "rgba(196, 200, 208, 0.15)",
+  traceBright: "rgba(222, 224, 228, 0.38)",
+  pad: "rgba(232, 231, 226, 0.7)",
+  via: "rgba(186, 190, 198, 0.55)",
+  pulseGlow: [226, 226, 222] as const,
+  pulseCore: [250, 249, 245] as const,
 };
 
 /* ---------- random + geometry helpers ---------- */
@@ -251,15 +251,15 @@ function generateBoard(W: number, H: number): Trace[] {
 function paintBoard(ctx: CanvasRenderingContext2D, W: number, H: number, traces: Trace[]) {
   // Deep navy on the left, brightening to a blue glow on the right.
   const base = ctx.createLinearGradient(0, 0, W, 0);
-  base.addColorStop(0, "#0b1220");
-  base.addColorStop(0.55, "#0e1a33");
-  base.addColorStop(1, "#16305c");
+  base.addColorStop(0, "#0b0d11");
+  base.addColorStop(0.55, "#111419");
+  base.addColorStop(1, "#1a1d23");
   ctx.fillStyle = base;
   ctx.fillRect(0, 0, W, H);
 
   const glow = ctx.createRadialGradient(W, H * 0.55, 0, W, H * 0.55, Math.max(W, H) * 0.55);
-  glow.addColorStop(0, "rgba(52, 104, 178, 0.45)");
-  glow.addColorStop(1, "rgba(52, 104, 178, 0)");
+  glow.addColorStop(0, "rgba(255, 255, 255, 0.05)");
+  glow.addColorStop(1, "rgba(255, 255, 255, 0)");
   ctx.fillStyle = glow;
   ctx.fillRect(0, 0, W, H);
 

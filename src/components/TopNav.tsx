@@ -91,7 +91,7 @@ export function TopNav({ active, navigate }: TopNavProps) {
                   "font-mono text-[11px] tracking-wide transition-colors sm:flex-row sm:gap-2 sm:text-sm",
                   // Active tab: no box, just a brighter glowing colour on the default background.
                   selected
-                    ? "font-semibold text-glow [text-shadow:0_0_10px_rgb(111_183_217/0.4)]"
+                    ? "font-semibold text-glow [text-shadow:0_0_10px_rgb(236_234_228/0.4)]"
                     : "text-ink/60 hover:text-ink",
                 ].join(" ")}
               >

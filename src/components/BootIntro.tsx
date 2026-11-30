@@ -117,7 +117,7 @@ export function BootIntro({ onDone }: BootIntroProps) {
           aria-hidden="true"
           className={[
             "boot-pop w-60 overflow-hidden rounded-md border border-glow/50 bg-board-950/90 font-mono text-xs",
-            "shadow-[0_0_24px_rgb(111_183_217/0.25)] transition-[opacity,scale] duration-150",
+            "shadow-[0_0_24px_rgb(236_234_228/0.25)] transition-[opacity,scale] duration-150",
             leaving ? "scale-90 opacity-0" : "scale-100 opacity-100",
           ].join(" ")}
         >

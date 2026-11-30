@@ -18,7 +18,7 @@ export function Skills() {
               {group.skills.map((skill) => (
                 <li
                   key={skill}
-                  className="rounded-md border border-glow/30 bg-board-900/70 px-3 py-1.5 font-mono text-sm text-ink shadow-[inset_0_0_12px_rgb(111_183_217/0.06)]"
+                  className="rounded-md border border-glow/30 bg-board-900/70 px-3 py-1.5 font-mono text-sm text-ink shadow-[inset_0_0_12px_rgb(236_234_228/0.06)]"
                 >
                   {skill}
                 </li>
