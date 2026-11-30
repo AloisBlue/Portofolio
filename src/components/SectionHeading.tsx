@@ -11,7 +11,10 @@ export function SectionHeading({ id, children }: SectionHeadingProps) {
   const { command } = getSection(id);
   return (
     <div className="mb-6">
-      <p className="mb-2 font-mono text-sm text-signal" aria-hidden="true">
+      <p
+        className="mb-3 inline-block rounded bg-mustard px-2 py-0.5 font-mono text-xs font-semibold text-mustard-ink shadow-[0_4px_14px_-4px_rgb(232_178_58/0.45)]"
+        aria-hidden="true"
+      >
         {`> ${command}`}
       </p>
       <h2

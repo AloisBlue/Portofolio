@@ -122,25 +122,25 @@ export function BootIntro({ onDone }: BootIntroProps) {
           ].join(" ")}
         >
           <div className="flex items-center gap-1.5 border-b border-glow/20 px-3 py-1.5 text-[10px] text-ink/50">
-            <span className="size-1.5 rounded-full bg-signal" />
+            <span className="size-1.5 rounded-full bg-mustard" />
             <span className="size-1.5 rounded-full bg-amber" />
             <span className="ml-1">alois@portfolio:~</span>
           </div>
           <div className="space-y-1 px-3 py-2.5 text-glow">
             <p>
-              <span className="text-signal">&gt; </span>
+              <span className="text-mustard">&gt; </span>
               <span className={progress === null ? "cursor" : undefined}>{typed}</span>
             </p>
             {progress !== null && (
               <p className="text-ink/80">
-                [<span className="text-glow">{"■".repeat(filled)}</span>
+                [<span className="text-mustard">{"■".repeat(filled)}</span>
                 <span className="text-ink/30">{"□".repeat(BAR_STEPS - filled)}</span>]{" "}
                 <span className="inline-block w-9 text-right">{progress}%</span>
               </p>
             )}
             {ready && (
               <p>
-                <span className="text-signal">&gt; </span>
+                <span className="text-mustard">&gt; </span>
                 <span className="cursor">ready</span>
               </p>
             )}

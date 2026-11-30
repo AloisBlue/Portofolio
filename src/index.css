@@ -9,6 +9,8 @@
   --color-glow: #eceae4; /* primary accent: chalk white */
   --color-signal: #9aa0a8; /* secondary accent: mid grey */
   --color-amber: #b8b2a7;
+  --color-mustard: #e8b23a; /* warm accent: the "yellow cushion" in a black-and-grey room */
+  --color-mustard-ink: #17130a; /* dark text on mustard */
   --color-ink: #e4e2dc; /* body text, soft chalk */
 
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
@@ -23,6 +25,14 @@
   body {
     @apply bg-board-950 font-sans text-ink antialiased;
     min-height: 100dvh;
+  }
+
+  /* Anything clickable shows the hand cursor (Tailwind v4 leaves buttons on the arrow). */
+  button:not(:disabled),
+  [role="tab"],
+  [role="button"],
+  a[href] {
+    cursor: pointer;
   }
 
   :focus-visible {
@@ -76,7 +86,7 @@
 .cursor::after {
   content: "_";
   margin-left: 2px;
-  color: var(--color-glow);
+  color: var(--color-mustard);
   animation: blink 1s steps(1) infinite;
 }
 

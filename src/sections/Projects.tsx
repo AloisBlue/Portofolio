@@ -10,7 +10,7 @@ export function Projects() {
         {projects.map((project) => (
           <li
             key={project.id}
-            className="rounded-lg border border-trace bg-board-900/60 p-4 transition hover:border-glow/60"
+            className="rounded-lg border border-trace bg-board-900/60 p-4 transition hover:border-mustard/50"
           >
             <div className="flex items-baseline justify-between gap-3">
               <h3 className="font-mono text-base font-semibold text-ink">{project.title}</h3>

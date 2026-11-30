@@ -59,9 +59,9 @@ export function TopNav({ active, navigate }: TopNavProps) {
           }}
           className="hidden shrink-0 rounded-md px-1 font-mono text-lg font-semibold text-ink transition-colors hover:text-glow sm:block"
         >
-          <span className="text-glow">&lt;</span>
+          <span className="text-mustard">&lt;</span>
           {profile.firstName}
-          <span className="text-glow"> /&gt;</span>
+          <span className="text-mustard"> /&gt;</span>
         </a>
 
         <div
@@ -91,7 +91,7 @@ export function TopNav({ active, navigate }: TopNavProps) {
                   "font-mono text-[11px] tracking-wide transition-colors sm:flex-row sm:gap-2 sm:text-sm",
                   // Active tab: no box, just a brighter glowing colour on the default background.
                   selected
-                    ? "font-semibold text-glow [text-shadow:0_0_10px_rgb(236_234_228/0.4)]"
+                    ? "font-semibold text-mustard [text-shadow:0_0_12px_rgb(232_178_58/0.35)]"
                     : "text-ink/60 hover:text-ink",
                 ].join(" ")}
               >
