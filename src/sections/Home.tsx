@@ -16,14 +16,14 @@ export function Home({ navigate }: SectionProps) {
           onClick={() => navigate("projects", { focusContent: true })}
           className="inline-flex min-h-11 items-center gap-2 rounded-md border border-mustard bg-mustard/10 px-5 font-mono text-sm font-semibold text-mustard-bright shadow-[0_0_18px_-6px_rgb(232_178_58/0.45)] transition hover:-translate-y-px hover:bg-mustard/20"
         >
-          View projects <ArrowRight aria-hidden="true" className="size-4" />
+          View Projects <ArrowRight aria-hidden="true" className="size-4" />
         </button>
         <button
           type="button"
           onClick={() => navigate("contact", { focusContent: true })}
           className="inline-flex min-h-11 items-center rounded-md border border-trace px-5 font-mono text-sm text-ink transition hover:border-mustard/60 hover:text-mustard"
         >
-          Contact me
+          Contact Me
         </button>
       </div>
     </div>
