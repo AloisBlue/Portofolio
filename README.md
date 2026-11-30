@@ -1,6 +1,6 @@
-# Alois — Portfolio
+# Alois Wangechi — Portfolio
 
-Single-page portfolio for Alois, software engineer. React + TypeScript + Vite + Tailwind CSS, hosted on Vercel.
+Single-page portfolio for Alois Wangechi, software engineer. React + TypeScript + Vite + Tailwind CSS, hosted on Vercel.
 
 ## Run it
 
@@ -32,7 +32,7 @@ and map it in `src/sections/index.ts`.
 
 Edit the files in `src/content/`. Text in `[brackets]` is placeholder copy. Put section images in
 `public/images/` and set `image.src` in the registry (for example `/images/home.avif`). Put the CV at
-`public/cv/Alois-CV.pdf`.
+`public/cv/Alois-Wangechi-CV.pdf`.
 
 ## Structure
 
@@ -46,6 +46,17 @@ src/
   index.css               Tailwind + design tokens + board background
 vercel.json               security headers (CSP, HSTS, ...) and caching
 ```
+
+## Deploy (Vercel, free Hobby plan)
+
+1. Push this repository to GitHub.
+2. On vercel.com, sign in with GitHub, then **Add New → Project** and pick the repo.
+   Vercel detects Vite: build command `npm run build`, output folder `dist`.
+3. **Deploy**. Every later push to `main` redeploys automatically.
+4. Custom domain: Project **Settings → Domains**, add the domain, and copy the DNS record
+   Vercel shows into your registrar (or into your `is-a.dev` JSON file).
+
+Security headers (CSP, HSTS, …) and caching live in `vercel.json`.
 
 ## Next steps (from the PRD)
 

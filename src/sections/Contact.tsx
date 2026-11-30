@@ -1,4 +1,4 @@
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Download, Mail, MapPin, Phone } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "../components/BrandIcons";
 import type { ComponentType, SVGProps } from "react";
 import { SectionHeading } from "../components/SectionHeading";
@@ -6,7 +6,8 @@ import { profile } from "../content/profile";
 
 type IconType = ComponentType<SVGProps<SVGSVGElement>>;
 
-// The contact form (name, email, phone, message + /api/contact) is built in a later step.
+// A full contact form (name, email, phone, message + /api/contact, see the PRD) can replace the
+// "Email me" button later.
 export function Contact() {
   const links: {
     icon: IconType;
@@ -35,8 +36,20 @@ export function Contact() {
         back to you.
       </p>
 
-      <div className="mt-6 rounded-lg border border-dashed border-trace p-6 font-mono text-sm text-ink/60">
-        [ contact form goes here ]
+      <div className="mt-6 flex flex-wrap gap-3">
+        <a
+          href={`mailto:${profile.email}?subject=${encodeURIComponent("Hello from your portfolio")}`}
+          className="inline-flex min-h-11 items-center gap-2 rounded-md border border-mustard bg-mustard/10 px-5 font-mono text-sm font-semibold text-mustard-bright shadow-[0_0_18px_-6px_rgb(232_178_58/0.45)] transition hover:-translate-y-px hover:bg-mustard/20"
+        >
+          <Mail aria-hidden="true" className="size-4" /> Email me
+        </a>
+        <a
+          href={profile.cvUrl}
+          download="Alois-Wangechi-CV.pdf"
+          className="inline-flex min-h-11 items-center gap-2 rounded-md border border-trace px-5 font-mono text-sm text-ink transition hover:border-mustard/60 hover:text-mustard"
+        >
+          <Download aria-hidden="true" className="size-4" /> Download CV
+        </a>
       </div>
 
       <ul className="mt-6 grid gap-2 sm:grid-cols-2">
