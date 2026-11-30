@@ -1,0 +1,106 @@
+import { useRef, type KeyboardEvent } from "react";
+import { SECTIONS, type SectionId } from "../sections/registry";
+import type { Navigate } from "../hooks/useHashSection";
+import { profile } from "../content/profile";
+
+interface TopNavProps {
+  active: SectionId;
+  navigate: Navigate;
+}
+
+/**
+ * Full-width top navigation. Follows the WAI-ARIA tabs pattern:
+ * - only the active tab is in the Tab order
+ * - Left / Right arrows move between tabs (wrapping), Home / End jump to the ends
+ * - switching never loads a new page; it updates state and the URL hash
+ */
+export function TopNav({ active, navigate }: TopNavProps) {
+  const tabRefs = useRef<Partial<Record<SectionId, HTMLButtonElement | null>>>({});
+
+  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    const count = SECTIONS.length;
+    const index = SECTIONS.findIndex((s) => s.id === active);
+    let nextIndex: number | null = null;
+
+    switch (event.key) {
+      case "ArrowRight":
+        nextIndex = (index + 1) % count;
+        break;
+      case "ArrowLeft":
+        nextIndex = (index - 1 + count) % count;
+        break;
+      case "Home":
+        nextIndex = 0;
+        break;
+      case "End":
+        nextIndex = count - 1;
+        break;
+    }
+    if (nextIndex === null) return;
+
+    event.preventDefault();
+    const next = SECTIONS[nextIndex];
+    if (!next) return;
+    navigate(next.id);
+    tabRefs.current[next.id]?.focus();
+  };
+
+  return (
+    <header className="sticky top-0 z-20 border-b border-trace/70 bg-board-950/80 backdrop-blur-md">
+      <nav
+        aria-label="Primary"
+        className="mx-auto flex max-w-7xl items-center gap-6 px-3 py-2 sm:px-6 md:py-3 lg:px-8"
+      >
+        <a
+          href="#home"
+          onClick={(event) => {
+            event.preventDefault();
+            navigate("home");
+          }}
+          className="hidden shrink-0 rounded-md px-1 font-mono text-lg font-semibold text-ink transition-colors hover:text-glow sm:block"
+        >
+          <span className="text-glow">&lt;</span>
+          {profile.firstName}
+          <span className="text-glow"> /&gt;</span>
+        </a>
+
+        <div
+          role="tablist"
+          aria-label="Portfolio sections"
+          onKeyDown={handleKeyDown}
+          className="grid flex-1 grid-cols-5 gap-1 md:gap-2"
+        >
+          {SECTIONS.map((section) => {
+            const selected = section.id === active;
+            const Icon = section.icon;
+            return (
+              <button
+                key={section.id}
+                ref={(el) => {
+                  tabRefs.current[section.id] = el;
+                }}
+                id={`tab-${section.id}`}
+                type="button"
+                role="tab"
+                aria-selected={selected}
+                aria-controls={selected ? `panel-${section.id}` : undefined}
+                tabIndex={selected ? 0 : -1}
+                onClick={() => navigate(section.id)}
+                className={[
+                  "relative flex min-h-11 flex-col items-center justify-center gap-1 rounded-md px-2 py-1.5",
+                  "border font-mono text-[11px] tracking-wide transition sm:flex-row sm:gap-2 sm:text-sm",
+                  selected
+                    ? "border-glow/70 bg-glow/10 text-glow shadow-[0_0_16px_rgb(0_229_255/0.35)]"
+                    : "border-transparent text-ink/70 hover:border-trace hover:text-ink",
+                ].join(" ")}
+              >
+                <Icon aria-hidden="true" className="relative size-4 sm:hidden" />
+                <span className="relative">{section.label}</span>
+              </button>
+            );
+          })}
+        </div>
+      </nav>
+    </header>
+  );
+}

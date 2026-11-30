@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+/* Design tokens from the PRD palette */
+@theme {
+  --color-board-950: #040827;
+  --color-board-900: #0a1240;
+  --color-trace: #1d2f73;
+  --color-glow: #00e5ff;
+  --color-signal: #39ff88;
+  --color-amber: #ffb020;
+  --color-ink: #d8e6ec;
+
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-board-950 font-sans text-ink antialiased;
+    min-height: 100dvh;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-glow);
+    outline-offset: 3px;
+  }
+}
+
+/* Glowing circuit-style frame used around each section image */
+.circuit-frame {
+  border: 1px solid rgb(0 229 255 / 0.45);
+  box-shadow:
+    0 0 0 1px rgb(0 229 255 / 0.08),
+    0 0 24px rgb(0 229 255 / 0.18),
+    inset 0 0 24px rgb(0 229 255 / 0.06);
+}
+
+/* Blinking terminal cursor after a line of text */
+.cursor::after {
+  content: "_";
+  margin-left: 2px;
+  color: var(--color-glow);
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor::after {
+    animation: none;
+  }
+}

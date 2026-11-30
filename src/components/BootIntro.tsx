@@ -1,0 +1,155 @@
+import { useEffect, useRef, useState } from "react";
+import { createTypingSound } from "../lib/typingSound";
+
+const INTRO_KEY = "alois:intro-seen";
+const WORD = "loading";
+const BAR_STEPS = 10;
+
+/** Skip the intro for visitors who prefer reduced motion, or who already saw it this session. */
+export function shouldShowIntro(): boolean {
+  const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+  if (reduce) return false;
+  try {
+    return sessionStorage.getItem(INTRO_KEY) !== "1";
+  } catch {
+    return true;
+  }
+}
+
+function markIntroSeen() {
+  try {
+    sessionStorage.setItem(INTRO_KEY, "1");
+  } catch {
+    // Storage can be blocked (private mode); the intro will simply show again.
+  }
+}
+
+interface BootIntroProps {
+  onDone: () => void;
+}
+
+/**
+ * Hacker-movie style loader. The animated board is visible behind it for a moment, then a small
+ * terminal box types "loading" with key clicks, fills a progress bar, beeps "ready" and fades.
+ * Any key, click or tap skips it.
+ */
+export function BootIntro({ onDone }: BootIntroProps) {
+  const [typed, setTyped] = useState("");
+  const [progress, setProgress] = useState<number | null>(null);
+  const [ready, setReady] = useState(false);
+  const [leaving, setLeaving] = useState(false);
+  const onDoneRef = useRef(onDone);
+
+  useEffect(() => {
+    onDoneRef.current = onDone;
+  }, [onDone]);
+
+  useEffect(() => {
+    let finished = false;
+    const timers: number[] = [];
+    const sound = createTypingSound();
+    const sleep = (ms: number) =>
+      new Promise<void>((resolve) => timers.push(window.setTimeout(resolve, ms)));
+
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      timers.forEach(window.clearTimeout);
+      sound.close();
+      markIntroSeen();
+      onDoneRef.current();
+    };
+
+    const run = async () => {
+      sound.unlock();
+      await sleep(900); // a moment to take in the board on its own
+      for (const ch of WORD) {
+        await sleep(70 + Math.random() * 90);
+        if (finished) return;
+        setTyped((t) => t + ch);
+        sound.click();
+      }
+      await sleep(300);
+      for (let step = 0; step <= BAR_STEPS; step++) {
+        if (finished) return;
+        setProgress(step * 10);
+        if (step > 0) sound.click();
+        await sleep(100 + Math.random() * 120);
+      }
+      if (finished) return;
+      setReady(true);
+      sound.beep();
+      await sleep(550);
+      if (finished) return;
+      setLeaving(true);
+      await sleep(350);
+      finish();
+    };
+    void run();
+
+    const skip = () => finish();
+    window.addEventListener("keydown", skip);
+    window.addEventListener("pointerdown", skip);
+    return () => {
+      finished = true;
+      timers.forEach(window.clearTimeout);
+      sound.close();
+      window.removeEventListener("keydown", skip);
+      window.removeEventListener("pointerdown", skip);
+    };
+  }, []);
+
+  const filled = (progress ?? 0) / 10;
+
+  return (
+    <div className="pointer-events-none fixed inset-x-0 top-6 z-50 flex flex-col items-center px-4">
+      <div role="status" className="sr-only">
+        {ready ? "Portfolio ready" : "Loading portfolio"}
+      </div>
+
+      <div
+        aria-hidden="true"
+        className={[
+          "w-60 overflow-hidden rounded-md border border-glow/50 bg-board-950/90 font-mono text-xs",
+          "shadow-[0_0_24px_rgb(0_229_255/0.25)] transition-opacity duration-300",
+          leaving ? "opacity-0" : "opacity-100",
+        ].join(" ")}
+      >
+        <div className="flex items-center gap-1.5 border-b border-glow/20 px-3 py-1.5 text-[10px] text-ink/50">
+          <span className="size-1.5 rounded-full bg-signal" />
+          <span className="size-1.5 rounded-full bg-amber" />
+          <span className="ml-1">alois@portfolio:~</span>
+        </div>
+        <div className="space-y-1 px-3 py-2.5 text-glow">
+          <p>
+            <span className="text-signal">&gt; </span>
+            <span className={progress === null ? "cursor" : undefined}>{typed}</span>
+          </p>
+          {progress !== null && (
+            <p className="text-ink/80">
+              [<span className="text-glow">{"■".repeat(filled)}</span>
+              <span className="text-ink/30">{"□".repeat(BAR_STEPS - filled)}</span>]{" "}
+              <span className="inline-block w-9 text-right">{progress}%</span>
+            </p>
+          )}
+          {ready && (
+            <p>
+              <span className="text-signal">&gt; </span>
+              <span className="cursor">ready</span>
+            </p>
+          )}
+        </div>
+      </div>
+
+      <p
+        aria-hidden="true"
+        className={[
+          "mt-2 font-mono text-[10px] text-ink/40 transition-opacity duration-300",
+          leaving ? "opacity-0" : "opacity-100",
+        ].join(" ")}
+      >
+        press any key to skip
+      </p>
+    </div>
+  );
+}
