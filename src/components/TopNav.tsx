@@ -45,6 +45,38 @@ export function TopNav({ active, navigate }: TopNavProps) {
     tabRefs.current[next.id]?.focus();
   };
 
+  const renderTab = (section: (typeof SECTIONS)[number]) => {
+    const selected = section.id === active;
+    const Icon = section.icon;
+    return (
+      <button
+        key={section.id}
+        ref={(el) => {
+          tabRefs.current[section.id] = el;
+        }}
+        id={`tab-${section.id}`}
+        type="button"
+        role="tab"
+        aria-selected={selected}
+        aria-controls={selected ? `panel-${section.id}` : undefined}
+        tabIndex={selected ? 0 : -1}
+        onClick={() => navigate(section.id)}
+        className={[
+          "relative flex min-h-11 flex-col items-center justify-center gap-1 rounded-md px-1 py-1.5 sm:px-2",
+          "font-mono text-[10.5px] tracking-wide transition-colors sm:flex-row sm:gap-2 sm:text-sm",
+          // Active tab: no box, just a brighter glowing colour on the default background.
+          selected
+            ? "font-semibold text-mustard [text-shadow:0_0_12px_rgb(232_178_58/0.35)]"
+            : "text-ink/60 hover:text-ink",
+        ].join(" ")}
+      >
+        <Icon aria-hidden="true" className="relative size-4 sm:hidden" />
+        <span className="relative sm:hidden">{section.shortLabel ?? section.label}</span>
+        <span className="relative hidden sm:inline">{section.label}</span>
+      </button>
+    );
+  };
+
   return (
     <header className="sticky top-0 z-20 border-b border-trace/70 bg-board-950/80 backdrop-blur-md">
       <nav
@@ -64,45 +96,21 @@ export function TopNav({ active, navigate }: TopNavProps) {
           <span className="text-mustard"> /&gt;</span>
         </a>
 
+        {/*
+          Six even columns, like before, so Home keeps its original spot. On wider screens a small
+          extra gap separates Home from the other five, which sit together as one group.
+          On phones the group wrapper uses `display: contents`, so all six tabs share one grid.
+        */}
         <div
           role="tablist"
           aria-label="Portfolio sections"
           onKeyDown={handleKeyDown}
-          className="grid flex-1 grid-cols-6 gap-0.5 sm:flex sm:items-center sm:gap-1 md:gap-2 lg:gap-4"
+          className="grid flex-1 grid-cols-6 gap-0.5 sm:grid-cols-[1fr_5fr] sm:gap-3 md:gap-6 lg:gap-10"
         >
-          {SECTIONS.map((section, index) => {
-            const selected = section.id === active;
-            const Icon = section.icon;
-            return (
-              <button
-                key={section.id}
-                ref={(el) => {
-                  tabRefs.current[section.id] = el;
-                }}
-                id={`tab-${section.id}`}
-                type="button"
-                role="tab"
-                aria-selected={selected}
-                aria-controls={selected ? `panel-${section.id}` : undefined}
-                tabIndex={selected ? 0 : -1}
-                onClick={() => navigate(section.id)}
-                className={[
-                  "relative flex min-h-11 flex-col items-center justify-center gap-1 rounded-md px-1 py-1.5 sm:px-2 lg:px-3",
-                  // Home stands on its own on the left; the other tabs group on the right.
-                  index === 1 ? "sm:ml-auto" : "",
-                  "font-mono text-[10.5px] tracking-wide transition-colors sm:flex-row sm:gap-2 sm:text-sm",
-                  // Active tab: no box, just a brighter glowing colour on the default background.
-                  selected
-                    ? "font-semibold text-mustard [text-shadow:0_0_12px_rgb(232_178_58/0.35)]"
-                    : "text-ink/60 hover:text-ink",
-                ].join(" ")}
-              >
-                <Icon aria-hidden="true" className="relative size-4 sm:hidden" />
-                <span className="relative sm:hidden">{section.shortLabel ?? section.label}</span>
-                <span className="relative hidden sm:inline">{section.label}</span>
-              </button>
-            );
-          })}
+          {renderTab(SECTIONS[0]!)}
+          <div role="presentation" className="contents sm:grid sm:grid-cols-5 sm:gap-1 md:gap-2">
+            {SECTIONS.slice(1).map(renderTab)}
+          </div>
         </div>
       </nav>
     </header>

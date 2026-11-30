@@ -1,14 +1,14 @@
 import type { Profile } from "./types";
 
-// Source: Alois Wangechi, Lead Front End Developer CV.
+// Source: Alois Wangechi CV.
 export const profile: Profile = {
   firstName: "Alois",
   name: "Alois Wangechi",
-  role: "Lead Front End Developer",
+  role: "Software Engineer",
   tagline:
-    "I lead front-end teams and build fast, secure web products with React, TypeScript and Node.js.",
+    "I build fast, secure web products with React, TypeScript and Node.js, and lead the teams that ship them.",
   bio: [
-    "I'm a Lead Front End Developer at Touch Inspiration Limited in Nairobi, with more than six years of building for the web, first as a front-end developer and, since 2022, leading the team.",
+    "I'm a software engineer at Touch Inspiration Limited in Nairobi, with more than six years of building for the web. Since 2022 I've led the front-end team.",
     "I turn client conversations into clear technical requirements, steer delivery from first milestone to production, and keep standards high through code review, continuous integration and mentoring.",
     "I care about data protection, stable and secure infrastructure, and a user experience that feels effortless. I value clear communication and choosing proven solutions that serve the bigger vision.",
   ],
