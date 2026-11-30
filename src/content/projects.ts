@@ -1,39 +1,20 @@
 import type { Project } from "./types";
 
-// Example projects to replace with real work.
+// Public repositories from github.com/AloisBlue. The repos have no descriptions yet,
+// so summaries are left out rather than guessed. Add a one-line summary to each when ready.
+const repo = (name: string) => `https://github.com/AloisBlue/${name}`;
+
 export const projects: Project[] = [
+  { id: "politico", title: "Politico", tags: ["HTML"], repoUrl: repo("Politico") },
   {
-    id: "devpulse",
-    title: "[DevPulse]",
-    summary: "Real-time CI/CD dashboard that streams build and deploy status for every repository.",
-    tags: ["React", "TypeScript", "WebSockets", "PostgreSQL"],
-    featured: true,
-    year: 2026,
+    id: "politico-backend",
+    title: "Politico_Backend",
+    tags: ["Python"],
+    repoUrl: repo("Politico_Backend"),
   },
-  {
-    id: "paybridge",
-    title: "[PayBridge]",
-    summary:
-      "M-Pesa Daraja payments integration with retries, idempotency keys and webhook verification.",
-    tags: ["Node.js", "Redis", "Docker"],
-    featured: true,
-    year: 2025,
-  },
-  {
-    id: "taskflow-api",
-    title: "[TaskFlow API]",
-    summary: "GraphQL task service with role-based access control and audit logging.",
-    tags: ["NestJS", "GraphQL", "PostgreSQL"],
-    featured: false,
-    year: 2025,
-  },
-  {
-    id: "dotenv-guard",
-    title: "[dotenv-guard]",
-    summary:
-      "Open-source CLI that checks environment files for missing or leaked values before deploys.",
-    tags: ["Go", "CLI", "Open source"],
-    featured: false,
-    year: 2024,
-  },
+  { id: "react-food", title: "react-food", tags: [], repoUrl: repo("react-food") }, // language not shown on GitHub
+  { id: "node-social", title: "node_social", tags: ["JavaScript"], repoUrl: repo("node_social") },
+  { id: "music-app", title: "Music-App", tags: ["HTML"], repoUrl: repo("Music-App") },
 ];
+
+export const githubProfileUrl = "https://github.com/AloisBlue";

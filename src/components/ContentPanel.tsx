@@ -55,7 +55,7 @@ export function ContentPanel({ active, navigate, takeFocusRequest }: ContentPane
             className="grid gap-6 md:grid-cols-[2fr_3fr] md:gap-8 lg:gap-12"
           >
             <div className="md:sticky md:top-24 md:self-start">
-              <SectionImage image={meta.image} command={meta.command} />
+              <SectionImage visual={meta.visual} />
             </div>
             <div className="min-w-0">
               <Section navigate={navigate} />

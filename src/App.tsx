@@ -30,7 +30,7 @@ export default function App() {
       </a>
 
       <h1 className="sr-only">
-        {profile.firstName}, {profile.role}
+        {profile.name}, {profile.role}
       </h1>
 
       {/* The nav is there from the start, together with the background. */}

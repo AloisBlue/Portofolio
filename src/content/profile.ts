@@ -1,25 +1,29 @@
 import type { Profile } from "./types";
 
-// Text in [brackets] is placeholder copy to replace with real details.
+// Source: Alois Wangechi, Lead Front End Developer CV.
 export const profile: Profile = {
   firstName: "Alois",
-  name: "Alois [Surname]",
-  role: "Software Engineer",
-  tagline: "I design and ship full-stack products with TypeScript, React, Node.js and the cloud.",
+  name: "Alois Wangechi",
+  role: "Lead Front End Developer",
+  tagline:
+    "I lead front-end teams and build fast, secure web products with React, TypeScript and Node.js.",
   bio: [
-    "I'm a software engineer based in [Nairobi, Kenya] with [X] years of experience turning ideas into production software.",
-    "I care about clean architecture, tests that catch real bugs, and interfaces people enjoy using. Lately I've been working on [area].",
+    "I'm a Lead Front End Developer at Touch Inspiration Limited in Nairobi, with more than six years of building for the web, first as a front-end developer and, since 2022, leading the team.",
+    "I turn client conversations into clear technical requirements, steer delivery from first milestone to production, and keep standards high through code review, continuous integration and mentoring.",
+    "I care about data protection, stable and secure infrastructure, and a user experience that feels effortless. I value clear communication and choosing proven solutions that serve the bigger vision.",
   ],
-  location: "[Nairobi, Kenya]",
+  location: "Mukurwe-ini, Kenya",
   facts: [
-    { value: "[X]+", label: "years building software" },
-    { value: "[N]", label: "projects shipped" },
-    { value: "[N]", label: "open-source repos" },
+    { value: "6+", label: "years building for the web" },
+    { value: "2022", label: "leading the front-end team since" },
+    { value: "BSc", label: "Mathematics & Computer Science" },
   ],
-  cvUrl: "/cv/Alois-CV.pdf",
-  email: "hello@example.com",
+  languages: ["English", "Swahili"],
+  cvUrl: "/cv/Alois-Wangechi-CV.pdf",
+  email: "aloismburu@gmail.com",
+  phone: { display: "+254 740 346 008", href: "tel:+254740346008" },
   socials: [
-    { label: "GitHub", url: "https://github.com/[username]" },
-    { label: "LinkedIn", url: "https://www.linkedin.com/in/[username]" },
+    { label: "LinkedIn", handle: "in/aloisblue", url: "https://www.linkedin.com/in/aloisblue/" },
+    { label: "GitHub", handle: "@AloisBlue", url: "https://github.com/AloisBlue" },
   ],
 };

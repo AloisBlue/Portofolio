@@ -6,7 +6,7 @@ export function About() {
   return (
     <div>
       <SectionHeading id="about">About me</SectionHeading>
-      <div className="max-w-prose space-y-4 text-lg leading-relaxed text-ink/80">
+      <div className="max-w-prose space-y-4 leading-relaxed text-ink/80 sm:text-lg">
         {profile.bio.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}
@@ -24,9 +24,16 @@ export function About() {
         ))}
       </dl>
 
+      <p className="mt-6 text-sm text-ink/60">
+        <span className="font-mono text-ink/40">Languages: </span>
+        {profile.languages.join(" · ")}
+        <span className="font-mono text-ink/40"> · Based in </span>
+        {profile.location}
+      </p>
+
       <a
         href={profile.cvUrl}
-        download
+        download="Alois-Wangechi-CV.pdf"
         className="mt-8 inline-flex min-h-11 items-center gap-2 rounded-md border border-mustard bg-mustard/10 px-5 font-mono text-sm font-semibold text-mustard-bright shadow-[0_0_18px_-6px_rgb(232_178_58/0.45)] transition hover:-translate-y-px hover:bg-mustard/20"
       >
         <Download aria-hidden="true" className="size-4" /> Download CV

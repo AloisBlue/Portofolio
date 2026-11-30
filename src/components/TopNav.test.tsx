@@ -76,8 +76,6 @@ describe("top navigation", () => {
     render(<App />);
 
     await user.click(screen.getByRole("button", { name: /view projects/i }));
-    await waitFor(() =>
-      expect(screen.getByRole("heading", { name: /selected projects/i })).toHaveFocus(),
-    );
+    await waitFor(() => expect(screen.getByRole("heading", { name: /^projects$/i })).toHaveFocus());
   });
 });
